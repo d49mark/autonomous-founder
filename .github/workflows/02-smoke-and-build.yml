@@ -1,0 +1,79 @@
+﻿name: 02 - Smoke Test & Approved Production Builder
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+  actions: read
+
+jobs:
+  run-smoke-test:
+    if: github.event.label.name == 'score-70-89-smoke'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "autonomous-founder[bot]"
+          git config user.email "autonomous-founder[bot]@users.noreply.github.com"
+
+      - name: Build & Deploy ₹0 Smoke Test
+        uses: anthropics/claude-code-action@v1
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: >-
+            --permission-mode dontAsk
+            --max-turns 30
+            --allowedTools "Read,Write,Edit,Bash(npm:*),Bash(npx:*),Bash(git:*),Bash(gh:*)"
+          prompt: |
+            Read Issue #${{ github.event.issue.number }} and memory/.
+            Build the minimal ₹0 smoke test inside products/smoke-${{ github.event.issue.number }}/.
+            Include click/install/waitlist telemetry logging (using Cloudflare Workers KV or D1 free tier).
+            If CLOUDFLARE_API_TOKEN is set, deploy via `npx wrangler deploy` and verify HTTP 200; otherwise open a PR with the ready-to-deploy smoke test and comment on the issue.
+            Update memory/PIPELINE.md and memory/EPISODES.jsonl and commit to main.
+
+  build-approved-product:
+    if: github.event.label.name == 'approved-build'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "autonomous-founder[bot]"
+          git config user.email "autonomous-founder[bot]@users.noreply.github.com"
+
+      - name: Build Full Headless Service & Open PR
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: >-
+            --permission-mode dontAsk
+            --max-turns 45
+            --allowedTools "Read,Write,Edit,Bash(npm:*),Bash(npx:*),Bash(git:*),Bash(gh:*)"
+          prompt: |
+            Human Co-Founder approved Issue #${{ github.event.issue.number }}.
+            1. Create a feature branch `build/issue-${{ github.event.issue.number }}`.
+            2. Build the production headless service (API/MCP/webhook) in products/, including auth, rate limits, upstream spend caps, billing webhook handlers, OpenAPI/MCP manifest, and automated tests.
+            3. Run all tests and fix every failure.
+            4. Perform a security audit checking auth bypass, webhook signature verification, SSRF, and cross-tenant data isolation.
+            5. Commit to the branch and open a Pull Request with test results, security checklist, and any 5-minute investor setup steps.

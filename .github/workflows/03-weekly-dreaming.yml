@@ -1,0 +1,50 @@
+﻿name: 03 - Weekly Self-Learning & Dreaming Pass
+
+on:
+  schedule:
+    - cron: '0 4 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  dream-and-optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "autonomous-founder[bot]"
+          git config user.email "autonomous-founder[bot]@users.noreply.github.com"
+
+      - name: Consolidate Real-World Feedback & Re-Grade Smoke Tests
+        uses: anthropics/claude-code-action@v1
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: >-
+            --mcp-config .mcp.json
+            --permission-mode dontAsk
+            --max-turns 30
+            --allowedTools "Read,Write,Edit,Task,WebSearch,WebFetch,Bash(git:*),Bash(gh:*),Bash(curl:*),Bash(npx:*),mcp__apify__*"
+          prompt: |
+            Perform the weekly Dreaming & Post-Mortem cycle:
+            1. Inspect telemetry from every active smoke test (7+ days old) and live production service.
+            2. Re-run `skeptic-grader` on any smoke test with real conversion data:
+               - If upgraded to 90+: Add label `score-90-ready` to its issue.
+               - If stalled below 70 after 14 days: Add label `killed` and write a root-cause post-mortem into memory/EPISODES.jsonl.
+            3. Read all entries in memory/EPISODES.jsonl. Prune disproven assumptions, promote empirically validated tactics into memory/PLAYBOOK.md, and add newly discovered traps to memory/ANTI_PATTERNS.md.
+            4. Update memory/LEDGER.md and open an optimization PR for any live product whose weekly profit is flat.
+            5. Commit and push memory updates to main. If TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a concise Sunday Executive Digest via curl.
