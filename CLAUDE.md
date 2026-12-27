@@ -33,3 +33,8 @@ Read and update all files in memory/ every cycle:
    - 90 to 100 (`score-90-ready`): Proven demand or traction ready for scaling or capital deployment from the ₹1,00,000 pool.
 4. Portfolio Mindset: Stack 2–5 narrow cash-flowing tools earning ₹20k–₹40k/month each rather than waiting for one giant unicorn.
 </operating_rules>
+
+<buyer_filter>
+- Follow the Credit Card: Prioritize non-developer commercial buyers who already pay monthly for software — Shopify merchants, WooCommerce store owners, e-commerce sellers (Amazon/Etsy/Shopify), real estate/recruiting/marketing agencies, and SMB ops/finance teams.
+- Avoid Free-Expectation Dev Niches: Do NOT pitch generic developer utilities (HTTP clients, JSON viewers, linters, free OSS replacements) unless there is proof of teams paying >=$29/mo for a broken incumbent with no strong free OSS alternative.
+</buyer_filter>

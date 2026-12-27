@@ -28,7 +28,7 @@ jobs:
           git config user.name "autonomous-founder[bot]"
           git config user.email "autonomous-founder[bot]@users.noreply.github.com"
 
-      - name: Run Broad Problem-First Scout + Skeptic Grader
+      - name: Run Commercial Buyer Scout + Skeptic Grader
         uses: anthropics/claude-code-action@v1
         env:
           CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
@@ -46,18 +46,18 @@ jobs:
             --allowedTools "Read,Write,Edit,Task,WebSearch,WebFetch,Bash,mcp__apify__*,mcp__firecrawl__*"
           prompt: |
             Read CLAUDE.md and all files in memory/ (strictly obey memory/ANTI_PATTERNS.md and never repeat ideas in memory/PIPELINE.md).
+            Target ONLY paying commercial buyers (merchants, agencies, SMB ops, sellers) — NO developer tools with free OSS clones.
 
-            1. Pick ONE fresh commercial channel to mine deeply this run (rotate based on memory/EPISODES.jsonl; DO NOT use broken `site:reddit.com` date filters in firecrawl_search):
-               - Channel A (GitHub High-Upvote Pain — Free JSON API via curl): Query `https://api.github.com/search/issues` with `-H "Accept: application/vnd.github+json"` for open feature requests/integrations with `reactions:>15` in commercial ecosystems (e.g., `n8n`, `shopify`, `woocommerce`, `stripe`, `mcp`, `github-actions`, `invoice`, `slack`, `notion`, `airtable`). Inspect top issues + comments to verify real buyer frustration.
-               - Channel B (Broken High-Install Plugins — Free JSON APIs via curl):
-                 * WordPress/WooCommerce API: `curl -s "https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[search]=woocommerce+invoice&request[per_page]=25"` (try commercial terms: `woocommerce`, `booking`, `seo`, `export`, `csv`, `shipping`, `webhooks`). Find plugins with >=5,000 active installs and rating <75% or stale >12 months.
-                 * VS Code Marketplace API: POST `https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery` (`Accept: application/json;api-version=7.1-preview.1`) to find extensions with >=15,000 installs and rating <3.5.
-               - Channel C (Commercial App Store 1-3★ Reviews): Use built-in `WebSearch` (plain natural queries, NO `site:` + date filters) to find popular Shopify apps, Chrome extensions, or B2B micro-tools with angry recent reviews ("too expensive", "stopped working", "missing export"), then use `WebFetch` or `firecrawl_scrape` directly on those specific listing/review URLs.
-               - Channel D (Apify Store Broken Commercial Leaders): Only if not checked in the last 2 runs — scan non-saturated categories (Etsy, eBay, TripAdvisor, Booking, App Store, SaaS pricing, job/real-estate sub-niches) for Actors with >=150 monthly users and concrete fixable flaws.
+            1. Pick ONE untouched commercial store channel this run (start with Channel 1 if not yet scanned in EPISODES.jsonl, then rotate):
+               - Channel 1 (WooCommerce Commercial Plugins — Live JSON API via curl): Query `https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[search]=woocommerce+<term>&request[per_page]=30` across 3–4 commercial terms (`invoice`, `export`, `booking`, `shipping`, `b2b`, `feed`, `sync`, `bulk+edit`, `tax`). Filter for plugins with `active_installs >= 5000` and `rating < 80` OR stale `last_updated` (>12 months), then scrape their WordPress support/review page via `WebFetch` or `firecrawl_scrape` to pull dated 1-3 star complaints from paying store owners.
+               - Channel 2 (Shopify App Store Paid Apps — WebSearch + WebFetch/firecrawl_scrape): Use `WebSearch` (plain queries like `shopify app store "stopped working" OR "too expensive" review 2026` or category searches for `shopify apps invoice`, `shopify apps bulk edit`, `shopify apps B2B`, `shopify apps metafields`, `shopify apps inventory sync`), then scrape the actual `apps.shopify.com/.../reviews` pages for apps with >=50 reviews and recent 1-3 star complaints about price hikes, broken exports, or missing features.
+               - Channel 3 (Commercial B2B / Seller Chrome Extensions — WebSearch + WebFetch/firecrawl_scrape): Search Chrome Web Store extensions used by Amazon/Etsy/Shopify sellers, recruiters, or sales/ops teams (NOT devs) that charge monthly subscriptions and have recent 1-3 star reviews complaining about price hikes, broken CSV exports, or abandoned updates.
+               - Channel 4 (B2B Workflow & Agency Micro-SaaS / Webhooks / Apify PPE): Search for paid n8n/Make/Zapier agency bottlenecks or commercial B2B monitoring/enrichment tools where agencies pay >=$29/mo and complain about brittle incumbents.
 
-            2. Mandatory Output Rule: Do NOT exit empty-handed. Select the SINGLE strongest, most monetizable problem surfaced in this run, choose the best delivery vehicle (`VEHICLE: chrome-extension | mcp-api | cloudflare-micro-saas | github-action | shopify-app | wordpress-plugin | vscode-extension | apify-actor`), and write a crisp ₹0 MVP spec + pricing math to reach ₹25k–₹80k/month.
+            2. Internal Shortlist (3 -> 1): Identify 3 concrete commercial pain points from your scan, compare their incumbent pricing, complaint volume, and absence of free OSS substitutes, and select ONLY the single strongest candidate.
+               Assign the best delivery vehicle: `VEHICLE: wordpress-plugin | shopify-app | chrome-extension | cloudflare-micro-saas | mcp-api | github-action | apify-actor`.
 
-            3. ALWAYS invoke `skeptic-grader` synchronously with ONLY raw URLs/quotes/API stats you retrieved, your spec, chosen vehicle, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
+            3. ALWAYS invoke `skeptic-grader` synchronously with ONLY raw dated URLs/quotes/install-counts/pricing you retrieved, your ₹0 MVP spec, chosen vehicle, pricing math to hit ₹25k–₹80k/mo, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
 
             4. Update memory/EPISODES.jsonl, memory/PIPELINE.md (with real score + Vehicle), and memory/ANTI_PATTERNS.md (if killed).
 
@@ -65,7 +65,7 @@ jobs:
                - Below 65: Log kill post-mortem in memory/EPISODES.jsonl.
                - 65 to 89: Open a GitHub Issue labeled `fast-track-ship` starting with `VEHICLE: <chosen-vehicle>`, including raw evidence links, exact ₹0 MVP build scope, automated billing plan, and full skeptic scorecard.
                - 90 to 100: Open a GitHub Issue labeled `score-90-ready` with full spec + capital scale plan (from ₹1,00,000 cap).
-               - For any issue >= 65, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary + Issue URL to Telegram via curl so the Investor can approve it from their phone.
+               - For any issue >= 65, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary + Issue URL to Telegram via curl.
 
       - name: Guarantee memory sync to main
         if: always()
@@ -74,6 +74,6 @@ jobs:
             git config user.name "autonomous-founder[bot]"
             git config user.email "autonomous-founder[bot]@users.noreply.github.com"
             git add memory/
-            git commit -m "chore(memory): record scout run and learning updates"
+            git commit -m "chore(memory): record commercial scout run and learning updates"
             git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:main
           fi
