@@ -9,3 +9,5 @@ _Verified traps discovered from failed runs._
 - **Process**: supply-side Store scans without dated buyer-request quotes score <45. Find demand first.
 - **Saturated PPE categories (scan 2026-12-27)**: Google Maps leads/emails, Zillow, Trustpilot, Indeed, Shopify store leads — 8-10 PPE rivals each at $0.05-5/1k, leaders rated 4.6+. Low ratings seen are n<10 (noise) — not a documented flaw. Don't re-scan without issue-tab evidence.
 - **Process**: HN Algolia `apify OR n8n scraper OR "scrape" API` query returns 0 hits (OR syntax unsupported); broad "scraper" comment sweep is noise.
+- **Amazon reviews (scan 2026-12-27)**: leaders rated ~3.0 (n=47) only because Amazon login-gates reviews on amazon.com since 2026-10-25; fix requires login/cookies. Not a buildable gap. Yelp (DataDome) likewise excluded. G2/Glassdoor/Crunchbase/Walmart/Redfin: 5+ PPE rivals, ratings 4+, no gap.
+- **Process**: HN Algolia works only with single-term queries (not OR); the 90-day window for apify/n8n/MCP scraper terms yields job-seeker posts, not buyer requests. Reddit `site:` searches via firecrawl return empty.

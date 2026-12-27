@@ -4,3 +4,4 @@
 |---|---|---|---|---|
 | P001 | Canada provincial/municipal tender aggregator (Apify PPE) | 38 | KILLED 2026-12-27 | n/a |
 | P002 | (none) 2026-12-27 demand-first scan: Maps/Zillow/Trustpilot/Indeed/Shopify | n/a | NOT GRADED - failed pre-filter | n/a |
+| P003 | 2026-12-27 run 2: Amazon reviews / Yelp / G2 / Glassdoor / Crunchbase / Walmart / Redfin scan | n/a | NOT GRADED - failed pre-filter | n/a |
