@@ -10,3 +10,4 @@
 | P006 | Thunder Client refugee local-first HTTP client (vscode-extension), Channel B | 52 | KILLED 2026-12-27 | n/a |
 | P007 | Reliable Amazon<->Shopify sync app (shopify-app), Channel 2 | 50 | KILLED 2026-12-27 | n/a |
 | P008 | Woo scheduled order/product export plugin (wordpress-plugin), Channel 1 | 49 | KILLED 2026-12-27 | n/a |
+| P009 | Peppol/XRechnung/Factur-X validator + JSON->UBL API (Vehicle: mcp-api), Wedge 1 | 41 | KILLED 2026-12-27 | n/a |
