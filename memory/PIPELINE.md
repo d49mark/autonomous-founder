@@ -8,3 +8,4 @@
 | P004 | (none) 2026-12-27 rotation scan: chrome-ext/shopify/n8n/finance/MCP gaps - Vehicle: n/a | n/a | NOT GRADED - failed pre-filter | n/a |
 | P005 | Notion guest-access -> Markdown/MCP bridge (chrome-extension), GitHub Channel A | 53 | KILLED 2026-12-27 | n/a |
 | P006 | Thunder Client refugee local-first HTTP client (vscode-extension), Channel B | 52 | KILLED 2026-12-27 | n/a |
+| P007 | Reliable Amazon<->Shopify sync app (shopify-app), Channel 2 | 50 | KILLED 2026-12-27 | n/a |
