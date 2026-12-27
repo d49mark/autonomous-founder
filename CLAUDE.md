@@ -28,8 +28,8 @@ Read and update all files in memory/ every cycle:
 1. Scout broadly across real-world pain: 1-3 star reviews on Chrome Web Store, Shopify App Store, G2/Capterra, and VS Code Marketplace; dated complaints on Hacker News, GitHub Issues, and subreddits (`r/SaaS`, `r/smallbusiness`, `r/n8n`, `r/webdev`, `r/shopify`, `r/sysadmin`, `r/entrepreneur`, `r/excel`, `r/ecommerce`); plus broken marketplace tools.
 2. Never grade yourself. Pass raw dated evidence + your chosen vehicle & pricing spec to the isolated `skeptic-grader` subagent.
 3. Score Routing:
-   - Below 75: Kill immediately, log lesson in memory/EPISODES.jsonl and memory/ANTI_PATTERNS.md.
-   - 75 to 89 (`fast-track-ship`): Open a GitHub Issue with the exact problem proof, chosen vehicle, architecture, automated billing plan, and ₹0 MVP scope ready for immediate build upon `approved-ship`.
+   - Below 65: Kill immediately, log lesson in memory/EPISODES.jsonl and memory/ANTI_PATTERNS.md.
+   - 65 to 89 (`fast-track-ship`): Open a GitHub Issue with the exact problem proof, chosen vehicle, architecture, automated billing plan, and ₹0 MVP scope ready for immediate build upon `approved-ship`.
    - 90 to 100 (`score-90-ready`): Proven demand or traction ready for scaling or capital deployment from the ₹1,00,000 pool.
 4. Portfolio Mindset: Stack 2–5 narrow cash-flowing tools earning ₹20k–₹40k/month each rather than waiting for one giant unicorn.
 </operating_rules>

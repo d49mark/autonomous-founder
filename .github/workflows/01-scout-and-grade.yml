@@ -45,21 +45,27 @@ jobs:
             --max-turns 35
             --allowedTools "Read,Write,Edit,Task,WebSearch,WebFetch,Bash,mcp__apify__*,mcp__firecrawl__*"
           prompt: |
-            Read CLAUDE.md and all files in memory/ (strictly obey memory/ANTI_PATTERNS.md).
-            Rotate across DIFFERENT problem domains each run — do NOT default to Apify scrapers unless data extraction is genuinely the strongest opportunity found.
-            1. Hunt real-world pain FIRST across at least 3 distinct sources:
-               - 1-3 star complaints on paid Chrome Web Store extensions, Shopify apps, VS Code extensions, GitHub Marketplace Actions, or G2/Capterra tools ("stopped working", "too expensive", "missing export/API", "abandoned").
-               - Dated pain threads from the last 90 days on Hacker News Algolia (`https://hn.algolia.com/api/v1/search_by_date?query=%22wish+there+was%22+OR+%22is+there+a+tool%22+OR+%22paying+too+much%22&tags=(story,comment)&hitsPerPage=15`), GitHub Issues, and subreddits (`r/smallbusiness`, `r/SaaS`, `r/shopify`, `r/n8n`, `r/webdev`, `r/sysadmin`, `r/ecommerce`, `r/freelance`).
-               - Emerging AI/agent workflow gaps (missing MCP servers, verification APIs, deterministic utilities).
-            2. Pre-Filter BEFORE grading: Require either (a) a verified paid incumbent with >=100 active users and documented complaints/pricing gaps, OR (b) at least 3 dated buyer-request URLs from the last 90 days. If your first angle fails this, pivot inside this same run.
-            3. Pick the #1 fastest-to-money opportunity AND choose the best delivery vehicle from CLAUDE.md (`VEHICLE: chrome-extension | mcp-api | cloudflare-micro-saas | github-action | shopify-app | apify-actor`).
-            4. Invoke `skeptic-grader` synchronously with ONLY raw dated URLs/quotes, your spec, chosen vehicle, pricing math, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
-            5. Update memory/EPISODES.jsonl, memory/PIPELINE.md (include chosen Vehicle), and memory/ANTI_PATTERNS.md (if killed).
-            6. Route by score:
-               - Below 75: Log kill post-mortem.
-               - 75 to 89: Open a GitHub Issue labeled `fast-track-ship` starting with `VEHICLE: <chosen-vehicle>` plus full spec, evidence links, pricing math, and skeptic scorecard.
-               - 90 to 100: Open a GitHub Issue labeled `score-90-ready` with the full spec + capital scale plan.
-               - For any issue >= 75, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary + Issue URL to Telegram via curl.
+            Read CLAUDE.md and all files in memory/ (strictly obey memory/ANTI_PATTERNS.md and never repeat ideas in memory/PIPELINE.md).
+
+            1. Pick ONE fresh commercial channel to mine deeply this run (rotate based on memory/EPISODES.jsonl; DO NOT use broken `site:reddit.com` date filters in firecrawl_search):
+               - Channel A (GitHub High-Upvote Pain — Free JSON API via curl): Query `https://api.github.com/search/issues` with `-H "Accept: application/vnd.github+json"` for open feature requests/integrations with `reactions:>15` in commercial ecosystems (e.g., `n8n`, `shopify`, `woocommerce`, `stripe`, `mcp`, `github-actions`, `invoice`, `slack`, `notion`, `airtable`). Inspect top issues + comments to verify real buyer frustration.
+               - Channel B (Broken High-Install Plugins — Free JSON APIs via curl):
+                 * WordPress/WooCommerce API: `curl -s "https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[search]=woocommerce+invoice&request[per_page]=25"` (try commercial terms: `woocommerce`, `booking`, `seo`, `export`, `csv`, `shipping`, `webhooks`). Find plugins with >=5,000 active installs and rating <75% or stale >12 months.
+                 * VS Code Marketplace API: POST `https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery` (`Accept: application/json;api-version=7.1-preview.1`) to find extensions with >=15,000 installs and rating <3.5.
+               - Channel C (Commercial App Store 1-3★ Reviews): Use built-in `WebSearch` (plain natural queries, NO `site:` + date filters) to find popular Shopify apps, Chrome extensions, or B2B micro-tools with angry recent reviews ("too expensive", "stopped working", "missing export"), then use `WebFetch` or `firecrawl_scrape` directly on those specific listing/review URLs.
+               - Channel D (Apify Store Broken Commercial Leaders): Only if not checked in the last 2 runs — scan non-saturated categories (Etsy, eBay, TripAdvisor, Booking, App Store, SaaS pricing, job/real-estate sub-niches) for Actors with >=150 monthly users and concrete fixable flaws.
+
+            2. Mandatory Output Rule: Do NOT exit empty-handed. Select the SINGLE strongest, most monetizable problem surfaced in this run, choose the best delivery vehicle (`VEHICLE: chrome-extension | mcp-api | cloudflare-micro-saas | github-action | shopify-app | wordpress-plugin | vscode-extension | apify-actor`), and write a crisp ₹0 MVP spec + pricing math to reach ₹25k–₹80k/month.
+
+            3. ALWAYS invoke `skeptic-grader` synchronously with ONLY raw URLs/quotes/API stats you retrieved, your spec, chosen vehicle, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
+
+            4. Update memory/EPISODES.jsonl, memory/PIPELINE.md (with real score + Vehicle), and memory/ANTI_PATTERNS.md (if killed).
+
+            5. Route strictly by skeptic-grader score:
+               - Below 65: Log kill post-mortem in memory/EPISODES.jsonl.
+               - 65 to 89: Open a GitHub Issue labeled `fast-track-ship` starting with `VEHICLE: <chosen-vehicle>`, including raw evidence links, exact ₹0 MVP build scope, automated billing plan, and full skeptic scorecard.
+               - 90 to 100: Open a GitHub Issue labeled `score-90-ready` with full spec + capital scale plan (from ₹1,00,000 cap).
+               - For any issue >= 65, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary + Issue URL to Telegram via curl so the Investor can approve it from their phone.
 
       - name: Guarantee memory sync to main
         if: always()
@@ -68,6 +74,6 @@ jobs:
             git config user.name "autonomous-founder[bot]"
             git config user.email "autonomous-founder[bot]@users.noreply.github.com"
             git add memory/
-            git commit -m "chore(memory): record broad scout run and learning updates"
+            git commit -m "chore(memory): record scout run and learning updates"
             git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:main
           fi

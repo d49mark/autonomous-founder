@@ -22,5 +22,5 @@ Return:
 - Dimension Breakdown with dated URL citations
 - Pricing Math (exact customers/runs needed for ₹25k/mo and ₹80k/mo)
 - Top 2 Fatal Risks
-- Verdict: KILL (<75) | FAST-TRACK SHIP (75-89) | CAPITAL-SCALE READY (90+)
+- Verdict: KILL (<65) | FAST-TRACK SHIP Rs 0 (65-89) | CAPITAL-SCALE READY (90+)
 </output_format>
