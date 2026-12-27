@@ -1,4 +1,4 @@
-﻿name: 01 - 24/7 Revenue Scout & Auditor
+﻿name: 01 - 24/7 Problem-First Revenue Scout
 
 on:
   schedule:
@@ -28,7 +28,7 @@ jobs:
           git config user.name "autonomous-founder[bot]"
           git config user.email "autonomous-founder[bot]@users.noreply.github.com"
 
-      - name: Run Revenue Scout + Skeptic Grader
+      - name: Run Broad Problem-First Scout + Skeptic Grader
         uses: anthropics/claude-code-action@v1
         env:
           CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
@@ -46,16 +46,18 @@ jobs:
             --allowedTools "Read,Write,Edit,Task,WebSearch,WebFetch,Bash,mcp__apify__*,mcp__firecrawl__*"
           prompt: |
             Read CLAUDE.md and all files in memory/ (strictly obey memory/ANTI_PATTERNS.md).
-            1. Hunt DEMAND FIRST using two high-conversion wedges (skip free gov/public-data feeds and heavy Cloudflare/DataDome targets):
-               - Wedge A (Broken/Overpriced Store Leader): Use `mcp__apify__search-actors` and `mcp__apify__fetch-actor-details` across commercial categories (ecommerce, real estate, B2B directories, job boards, local business, marketing, developer/SaaS tools) to find existing Actors with >=150 monthly users that have weak ratings (<4.2), stale updates, overpriced rental tiers instead of Pay-Per-Event, or missing structured output fields.
-               - Wedge B (Automation Agency Requests): Search Hacker News Algolia (`https://hn.algolia.com/api/v1/search_by_date?query=apify+OR+n8n+scraper+OR+%22scrape%22+API&tags=(story,comment)&hitsPerPage=15`), GitHub Issues, and `site:reddit.com/r/n8n`, `site:reddit.com/r/webscraping`, `site:reddit.com/r/apify` for dated requests from the last 90 days asking for a scraper, enrichment API, or MCP tool.
-            2. Pre-Filter BEFORE grading: Do NOT submit an idea to `skeptic-grader` unless you have either (a) a verified incumbent Actor with >=150 monthly users and a concrete documented flaw/pricing gap, OR (b) at least 3 dated off-platform buyer-request URLs from the last 90 days. If your first idea fails this pre-filter, pivot and search a different commercial category within this same run.
-            3. Pick the #1 fastest-to-revenue Track A (Apify PPE Actor + MCP) candidate with a crisp spec (stable public target, input/output JSON schema, PPE event pricing keeping >80% margin, Store SEO keywords).
-            4. Invoke `skeptic-grader` synchronously with ONLY raw dated URLs/quotes/Actor metrics, your spec, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
-            5. Update memory/EPISODES.jsonl, memory/PIPELINE.md, and memory/ANTI_PATTERNS.md (if killed).
+            Rotate across DIFFERENT problem domains each run — do NOT default to Apify scrapers unless data extraction is genuinely the strongest opportunity found.
+            1. Hunt real-world pain FIRST across at least 3 distinct sources:
+               - 1-3 star complaints on paid Chrome Web Store extensions, Shopify apps, VS Code extensions, GitHub Marketplace Actions, or G2/Capterra tools ("stopped working", "too expensive", "missing export/API", "abandoned").
+               - Dated pain threads from the last 90 days on Hacker News Algolia (`https://hn.algolia.com/api/v1/search_by_date?query=%22wish+there+was%22+OR+%22is+there+a+tool%22+OR+%22paying+too+much%22&tags=(story,comment)&hitsPerPage=15`), GitHub Issues, and subreddits (`r/smallbusiness`, `r/SaaS`, `r/shopify`, `r/n8n`, `r/webdev`, `r/sysadmin`, `r/ecommerce`, `r/freelance`).
+               - Emerging AI/agent workflow gaps (missing MCP servers, verification APIs, deterministic utilities).
+            2. Pre-Filter BEFORE grading: Require either (a) a verified paid incumbent with >=100 active users and documented complaints/pricing gaps, OR (b) at least 3 dated buyer-request URLs from the last 90 days. If your first angle fails this, pivot inside this same run.
+            3. Pick the #1 fastest-to-money opportunity AND choose the best delivery vehicle from CLAUDE.md (`VEHICLE: chrome-extension | mcp-api | cloudflare-micro-saas | github-action | shopify-app | apify-actor`).
+            4. Invoke `skeptic-grader` synchronously with ONLY raw dated URLs/quotes, your spec, chosen vehicle, pricing math, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
+            5. Update memory/EPISODES.jsonl, memory/PIPELINE.md (include chosen Vehicle), and memory/ANTI_PATTERNS.md (if killed).
             6. Route by score:
                - Below 75: Log kill post-mortem.
-               - 75 to 89: Open a GitHub Issue labeled `fast-track-ship` with the full Actor spec, PPE pricing math, and skeptic scorecard.
+               - 75 to 89: Open a GitHub Issue labeled `fast-track-ship` starting with `VEHICLE: <chosen-vehicle>` plus full spec, evidence links, pricing math, and skeptic scorecard.
                - 90 to 100: Open a GitHub Issue labeled `score-90-ready` with the full spec + capital scale plan.
                - For any issue >= 75, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary + Issue URL to Telegram via curl.
 
@@ -66,6 +68,6 @@ jobs:
             git config user.name "autonomous-founder[bot]"
             git config user.email "autonomous-founder[bot]@users.noreply.github.com"
             git add memory/
-            git commit -m "chore(memory): record scout run and learning updates"
+            git commit -m "chore(memory): record broad scout run and learning updates"
             git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:main
           fi

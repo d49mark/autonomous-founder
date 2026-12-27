@@ -1,4 +1,4 @@
-﻿name: 02 - Build, Test & Deploy Revenue Product
+﻿name: 02 - Multi-Vehicle Builder & Deployer
 
 on:
   issues:
@@ -12,7 +12,7 @@ permissions:
   actions: read
 
 jobs:
-  ship-apify-actor:
+  build-and-ship:
     if: github.event.label.name == 'approved-ship' || github.event.label.name == 'approved-build'
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Setup Apify CLI
+      - name: Setup Apify CLI (available if issue chooses apify-actor)
         if: ${{ secrets.APIFY_TOKEN != '' }}
         uses: apify/setup-apify-cli-action@main
         with:
@@ -33,11 +33,13 @@ jobs:
           git config user.name "autonomous-founder[bot]"
           git config user.email "autonomous-founder[bot]@users.noreply.github.com"
 
-      - name: Build, Test & Push Monetized Actor
+      - name: Build, Test & Deploy Chosen Vehicle
         uses: anthropics/claude-code-action@v1
         env:
           CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         with:
@@ -48,19 +50,14 @@ jobs:
             --max-turns 45
             --allowedTools "Read,Write,Edit,WebFetch,Bash"
           prompt: |
-            Investor approved Issue #${{ github.event.issue.number }} for immediate revenue shipping.
-            1. Read Issue #${{ github.event.issue.number }}, CLAUDE.md, and memory/.
-            2. Create folder `products/actor-${{ github.event.issue.number }}/` on branch `ship/issue-${{ github.event.issue.number }}`.
-            3. Build a production-grade Apify Actor (Node.js/TypeScript with Crawlee/Apify SDK v3):
-               - Complete `.actor/actor.json`, `.actor/input_schema.json`, `.actor/pay_per_event.json` (or `Actor.charge()` calls matching the PPE pricing in the issue), and `Dockerfile`.
-               - Defensive input validation, retries, rate-limit handling, and zero hardcoded secrets.
-               - High-converting SEO `README.md` with clear title, problem solved, input/output JSON examples, transparent cost-per-1000-items table, and MCP usage instructions.
-               - Automated test suite verifying parser logic, empty/invalid input handling, and charge event emission.
-            4. Run `npm install && npm test` and fix all failures.
-            5. If APIFY_TOKEN is set: run `apify push` inside `products/actor-${{ github.event.issue.number }}/` to build and deploy the Actor straight to Apify Console, then run a real smoke-test call via `apify call` and verify non-empty clean output.
-            6. Update memory/PIPELINE.md with the Actor name/ID and status `PUSHED-AWAITING-STORE-PUBLISH`.
-            7. Open a Pull Request and comment on Issue #${{ github.event.issue.number }} with:
-               - Direct link to the Actor in Apify Console
-               - Exact PPE event names & recommended USD prices to set under Monetization
-               - 30-second checklist for the Investor to toggle "Public" + enable Pay-Per-Event pricing.
-            8. If TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, ping Telegram that the Actor is live in Console and ready for the 30-second Publish click.
+            Investor approved Issue #${{ github.event.issue.number }}.
+            1. Read Issue #${{ github.event.issue.number }}, CLAUDE.md, and memory/. Detect the `VEHICLE:` specified in the issue.
+            2. Create branch `ship/issue-${{ github.event.issue.number }}` and build a production-grade MVP inside `products/issue-${{ github.event.issue.number }}/` tailored strictly to that vehicle:
+               - `mcp-api` or `cloudflare-micro-saas`: Build on Cloudflare Workers/Pages (TypeScript) with auth/API-key or Dodo Payments/Polar webhook handler, rate limiting, spend caps, OpenAPI/MCP manifest, conversion landing/docs page, and automated tests. Deploy via `npx wrangler deploy` if CLOUDFLARE_API_TOKEN is set.
+               - `chrome-extension` or `vscode-extension`: Build clean Manifest V3 / VS Code extension with license-key paywall check, store listing copy, screenshots checklist, automated tests, and packaged zip/vsix artifact ready for upload.
+               - `github-action`: Build complete Action (`action.yml`, TypeScript bundle, tests, Marketplace README, and license/usage check).
+               - `apify-actor`: Build Crawlee/Apify SDK v3 Actor with `Actor.charge()` PPE billing, SEO README, tests, and run `apify push` + smoke test if APIFY_TOKEN is set.
+            3. Run all automated tests and a security audit (auth bypass, webhook signature verification, input validation, zero hardcoded secrets). Fix every failure before committing.
+            4. Update memory/PIPELINE.md with status `READY-TO-LAUNCH` or `DEPLOYED`.
+            5. Open a Pull Request and comment on Issue #${{ github.event.issue.number }} with test results, live URL (if deployed), and the exact 2-minute Investor publish/monetization checklist.
+            6. If TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, ping Telegram that the build PR is ready.
