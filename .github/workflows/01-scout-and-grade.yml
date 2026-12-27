@@ -1,4 +1,4 @@
-﻿name: 01 - 24/7 Problem-First Revenue Scout
+﻿name: 01 - 24/7 Wallet-First Revenue Scout
 
 on:
   schedule:
@@ -28,7 +28,7 @@ jobs:
           git config user.name "autonomous-founder[bot]"
           git config user.email "autonomous-founder[bot]@users.noreply.github.com"
 
-      - name: Run 2026 Blue-Ocean Scout + Red-Team Advisor
+      - name: Run Wallet-First Revenue Scout + Red-Team Advisor
         uses: anthropics/claude-code-action@v1
         env:
           CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
@@ -47,27 +47,41 @@ jobs:
           prompt: |
             Read CLAUDE.md and all files in memory/ (strictly obey memory/ANTI_PATTERNS.md and never repeat ideas in memory/PIPELINE.md).
 
-            BAN ON MATURE HORIZONTAL RED OCEANS:
-            Do NOT search generic 10-year-old categories ("order export", "PDF invoice", "HTTP client", "inventory sync", "generic scraper") where 100k+ install 4.8-star incumbents dominate.
+            CORE RULE - FOLLOW ACTIVE WALLETS, NOT TECH TRENDS:
+            Do NOT pitch speculative protocol/spec wrappers (MCP/ACP/compliance validators) based on vendor SEO blogs.
+            Every candidate MUST start from verified evidence that real businesses are ALREADY paying money today for a painful incumbent or manual task.
 
-            1. Pick ONE fresh 2025–2026 Blue-Ocean Wedge to research deeply (rotate across runs using memory/EPISODES.jsonl):
-               - Wedge 1 (2025–2026 Mandatory Compliance & Format Deadlines): Use `WebSearch` and `WebFetch` to find newly mandatory B2B formats/rules businesses MUST comply with in 2026 (e.g., Belgium/EU Peppol e-invoicing, Germany XRechnung/ZUGFeRD XML validation/conversion APIs, EU Accessibility Act / WCAG PDF & site compliance checks, EUDR/DPP compliance formatters, GST/VAT e-invoice validators) where SMBs/devs need a clean, cheap headless API, validator, or plugin instead of $500/mo enterprise suites.
-               - Wedge 2 (Paid-SaaS Enterprise-Tier Unbundling): Search G2/Capterra/forums via `WebSearch` for complaints like `"just for SSO"`, `"upgrade to enterprise just to"`, `"only need webhook"`, `"API access locked behind"` on mid-market SaaS tools (Shopify/Stripe/HubSpot/Calendly/Jira/Linear/Airtable/Notion) where a single narrow, compliant webhook/export/audit utility can be sold standalone for $15–$39/mo.
-               - Wedge 3 (2026 AI Agent / MCP / n8n Production Infrastructure): Search MCP registries (Smithery, Glama, GitHub MCP repos) and n8n community nodes for high-value PAID B2B SaaS platforms (accounting, payroll, logistics, helpdesk, property/clinic/booking software) that still lack a reliable hosted MCP server, deterministic guardrail/validator API, or webhook adapter — NOT generic toy wrappers.
-               - Wedge 4 (Regional / Vertical Store Micro-Gaps): Search Shopify/WooCommerce/Chrome specifically for a narrow country-specific or vertical-specific requirement (e.g., regional tax/e-invoicing XML, specific local shipping/ERP format, or AI-commerce feed spec) where horizontal 4.9-star global apps fail.
+            1. Pick ONE Wallet-First Source to mine deeply using Firecrawl (`mcp__firecrawl__firecrawl_search`, `firecrawl_scrape`) and `WebSearch`/`WebFetch` (spend real turns digging; do NOT stop after 2 queries):
+               - Source A (Paid SaaS Price-Hike & Tier-Lock Refugees): Search G2, Capterra, Trustpilot, and vendor forums for dated 2025-2026 complaints from PAYING users of mid-market B2B tools (CRM, forms, scheduling, email, analytics, helpdesk, invoicing, ecommerce ops) saying "price doubled", "forced to upgrade to enterprise just for", "cancelling because", or "looking for cheaper alternative to <NamedTool>". Verify the incumbent's live pricing page URL.
+               - Source B (Paid Marketplace Apps Charging $15-$99/mo With Angry Subscribers): Search Atlassian Marketplace, Chrome Web Store (paid B2B/seller extensions), Slack/Figma/HubSpot/Shopify niche paid apps, or Apify paid Actors with verified paying users complaining in the last 90 days about broken features, support ghosting, or steep price hikes.
+               - Source C (Productized Recurring B2B Manual Tasks): Find repetitive B2B jobs businesses already pay agencies/freelancers $50-$500/mo or per-project for (reporting, catalog/data ops, migrations, audits, recurring exports) that can be automated into a clean $19-$49/mo self-serve tool with high-intent search acquisition.
 
-            2. Shortlist 3 narrow 48-hour ₹0 MVP candidates from your scan, discard any with a 4.5+ star free substitute or restricted API gatekeeper, and pick the #1 strongest wedge.
-               Assign vehicle: `VEHICLE: mcp-api | cloudflare-micro-saas | github-action | shopify-app | wordpress-plugin | chrome-extension | apify-actor`.
+            2. Mandatory Money-Engine Check (BEFORE calling skeptic-grader):
+               Reject any candidate internally unless you can answer ALL FOUR with concrete facts (no hand-waving):
+               - WHO PAYS TODAY & HOW MUCH: Named buyer persona + verified URL showing what they currently pay ($X/mo or $Y/project).
+               - PURCHASE TRIGGER: Exact moment they pull out a credit card (and why they keep paying monthly instead of churning in week 1).
+               - ZERO-AD ACQUISITION CHANNEL: Exact place Customer #1 finds us (exact store search keyword, "<Incumbent> alternative" search intent, or specific buyer directory/community - "SEO" or "MCP directory" alone is INVALID).
+               - CHECKOUT & UNIT MATH: Exact payment rail (Polar/Dodo/Stripe/Store Billing), price point, and customers needed for INR 25k/mo and INR 80k/mo.
 
-            3. ALWAYS invoke `skeptic-grader` synchronously with ONLY raw dated URLs/quotes/incumbent pricing, your narrow 48h spec, chosen vehicle, pricing math, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
+            3. Pick the SINGLE candidate with the clearest path to real cash. Assign vehicle:
+               `VEHICLE: cloudflare-micro-saas | chrome-extension | shopify-app | mcp-api | github-action | apify-actor`.
 
-            4. Update memory/EPISODES.jsonl, memory/PIPELINE.md (with score + Vehicle), and memory/ANTI_PATTERNS.md (if HARD-KILL).
+            4. ALWAYS invoke `skeptic-grader` synchronously with ONLY raw dated URLs/quotes/incumbent pricing pages, your 4-part Money Engine, 48h INR 0 MVP spec, chosen vehicle, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
 
-            5. Route strictly by skeptic-grader score:
-               - If Hard-Kill Check = FAIL (banned/legal/gatekeeper): Log kill post-mortem in memory/EPISODES.jsonl.
-               - Otherwise (PASS, any score under 90): ALWAYS open a GitHub Issue labeled `fast-track-ship` starting with `VEHICLE: <chosen-vehicle>`, including raw evidence links, exact 48h ₹0 MVP scope, automated billing plan, AND the full Red-Team risks + narrowed wedge so the Human Investor can choose `approved-ship` or `killed`.
-               - 90 to 100: Open a GitHub Issue labeled `score-90-ready` with full spec + capital scale plan.
-               - For every opened issue, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary (Title, Score, Vehicle, Issue URL) to Telegram via curl.
+            5. Update memory/EPISODES.jsonl, memory/PIPELINE.md (with score + Vehicle + 1-line monetization summary), and memory/ANTI_PATTERNS.md (if HARD-KILL).
+
+            6. Route strictly by skeptic-grader output:
+               - If Hard-Kill Check = FAIL: Log kill post-mortem in memory/EPISODES.jsonl. Do NOT open an issue.
+               - Otherwise (PASS, score under 90): Open a GitHub Issue labeled `fast-track-ship` starting with `VEHICLE: <chosen-vehicle>` and a prominent top section `## How This Makes Money` covering all 4 Money-Engine points, followed by raw dated evidence, 48h INR 0 MVP scope, and Red-Team risks.
+               - Score 90-100: Open a GitHub Issue labeled `score-90-ready` with the full Money Engine + capital scale plan.
+               - For EVERY opened issue, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send this exact structured Telegram message via curl (print HTTP code and body if not 200):
+                 Title: <Short Product Name> (<Score>/100)
+                 Vehicle: <vehicle>
+                 Who Pays Today: <buyer + current incumbent price>
+                 How We Earn: <price + billing rail + customers for Rs 25k/mo>
+                 How They Find Us: <exact zero-ad acquisition channel>
+                 Top Risk: <single biggest red-team risk>
+                 Issue: <Issue URL>
 
       - name: Guarantee memory sync to main
         if: always()
@@ -76,6 +90,6 @@ jobs:
             git config user.name "autonomous-founder[bot]"
             git config user.email "autonomous-founder[bot]@users.noreply.github.com"
             git add memory/
-            git commit -m "chore(memory): record blue-ocean scout run and learning updates"
+            git commit -m "chore(memory): record wallet-first scout run and learning updates"
             git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:main
           fi

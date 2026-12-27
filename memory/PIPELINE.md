@@ -12,5 +12,5 @@
 | P008 | Woo scheduled order/product export plugin (wordpress-plugin), Channel 1 | 49 | KILLED 2026-12-27 | n/a |
 | P009 | Peppol/XRechnung/Factur-X validator + JSON->UBL API (Vehicle: mcp-api), Wedge 1 | 41 | KILLED 2026-12-27 | n/a |
 | P010 | Guarded Hostaway MCP: write-guardrails (price cap/approval/audit) hosted on CF Workers, $19/mo (Vehicle: mcp-api), Wedge 3 | 47 | KILLED 2026-12-27 (closed #2: no demand quote, PII/door-code liability) | n/a |
-| P011 | ACP Feed Guard: ChatGPT/ACP feed validator+converter for non-Shopify stores, $19/mo (VEHICLE: cloudflare-micro-saas), Wedge 4 | 41 | FAST-TRACK issue opened for investor (grader recommends kill / demand-test only) | n/a |
+| P011 | ACP Feed Guard: ChatGPT/ACP feed validator+converter for non-Shopify stores, $19/mo (VEHICLE: cloudflare-micro-saas), Wedge 4 | 41 | KILLED 2026-12-27 (closed #3: no buyer quote, weak monetization) | n/a |
 | P012 | HookStep: HubSpot workflow webhook action w/o Ops Hub Pro, $15-29/mo (VEHICLE: cloudflare-micro-saas), Wedge 2 | 52 | FAST-TRACK issue opened for investor (grader recommends kill unless template-only wedge pre-pays) | n/a |
