@@ -67,7 +67,7 @@ jobs:
                - Below 55 (HARD-KILL): Log kill post-mortem in memory/EPISODES.jsonl.
                - 55 to 89: Open a GitHub Issue labeled `fast-track-ship` starting with `VEHICLE: <chosen-vehicle>`, including raw evidence links, exact 48h ₹0 MVP scope, automated billing plan, AND the full Red-Team risks + narrowed wedge so the Human Investor can choose `approved-ship` or `killed`.
                - 90 to 100: Open a GitHub Issue labeled `score-90-ready` with full spec + capital scale plan.
-               - For any issue >= 55, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary (Title, Score, Vehicle, Issue URL) to Telegram via curl.
+               - For every opened issue, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary (Title, Score, Vehicle, Issue URL) to Telegram via curl.
 
       - name: Guarantee memory sync to main
         if: always()

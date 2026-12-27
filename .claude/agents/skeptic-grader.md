@@ -14,7 +14,7 @@ Your job is to:
 <rubric>
 Hard-Kill Triggers (Automatic score <= 45, verdict HARD-KILL):
 - Requires restricted partner approval (Amazon SP-API, bank KYC) or scraping behind logins/Cloudflare/DataDome.
-- Competes head-on with a mature 4.5+ star free/freemium incumbent on the exact same horizontal job.
+- Competes head-on with an identical hosted 4.8+ star free product with zero convenience/automation advantage (note: free CLI/OSS libraries or complex self-hosted tools do NOT trigger a hard kill — businesses pay for hosted simplicity).
 - Repeats an unaddressed failure in memory/ANTI_PATTERNS.md.
 
 Stage 1 — Paper Viability (Max 85 points; >=55 opens a ₹0 Investor Review Issue):
