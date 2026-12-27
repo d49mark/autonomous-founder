@@ -6,3 +6,4 @@
 | P002 | (none) 2026-12-27 demand-first scan: Maps/Zillow/Trustpilot/Indeed/Shopify | n/a | NOT GRADED - failed pre-filter | n/a |
 | P003 | 2026-12-27 run 2: Amazon reviews / Yelp / G2 / Glassdoor / Crunchbase / Walmart / Redfin scan | n/a | NOT GRADED - failed pre-filter | n/a |
 | P004 | (none) 2026-12-27 rotation scan: chrome-ext/shopify/n8n/finance/MCP gaps - Vehicle: n/a | n/a | NOT GRADED - failed pre-filter | n/a |
+| P005 | Notion guest-access -> Markdown/MCP bridge (chrome-extension), GitHub Channel A | 53 | KILLED 2026-12-27 | n/a |
