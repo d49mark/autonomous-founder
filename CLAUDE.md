@@ -28,3 +28,10 @@ Maintain five files in memory/ and read them at the start of every cycle:
 - Evidence Lock: Every demand or pricing claim must cite a live URL or logged telemetry metric. Uncited claims score 0.
 - Headless Purity: Automated onboarding, API key/entitlement metering, >85% gross margin, zero manual fulfillment.
 </strict_rules>
+
+<monetization_and_distribution>
+- Portfolio Path to ₹80,000/month: Prefer stacking 2–4 narrow headless services earning ₹25,000–₹40,000/month each rather than betting everything on one broad app.
+- Mandatory Built-In Traffic Channel: Every candidate MUST specify an existing marketplace or developer registry with organic buyer search (priority order: Apify Store paid Actors, MCP Registries + npm/PyPI with freemium API key, GitHub Marketplace Actions, or RapidAPI). Reject standalone web URLs that rely on social-media posting for traffic.
+- Traffic vs. Conversion Diagnosis: During weekly reviews, never kill an idea that received fewer than 50 visits/installs as a "bad idea" — treat it as a distribution/SEO listing fix first. Only blacklist niches in memory/ANTI_PATTERNS.md after real eyeballs reject the offer.
+- Capital Allocation Rule: Only request capital from the ₹1,00,000 pool to scale a product that already has verified organic installs or paying users (e.g., domains, upgraded infra quotas, or ROI-tracked developer sponsorships).
+</monetization_and_distribution>
