@@ -11,3 +11,4 @@
 | P007 | Reliable Amazon<->Shopify sync app (shopify-app), Channel 2 | 50 | KILLED 2026-12-27 | n/a |
 | P008 | Woo scheduled order/product export plugin (wordpress-plugin), Channel 1 | 49 | KILLED 2026-12-27 | n/a |
 | P009 | Peppol/XRechnung/Factur-X validator + JSON->UBL API (Vehicle: mcp-api), Wedge 1 | 41 | KILLED 2026-12-27 | n/a |
+| P010 | Guarded Hostaway MCP: write-guardrails (price cap/approval/audit) hosted on CF Workers, $19/mo (Vehicle: mcp-api), Wedge 3 | 47 | FAST-TRACK issue opened for investor (Hard-Kill PASS, no demand quote) | n/a |
