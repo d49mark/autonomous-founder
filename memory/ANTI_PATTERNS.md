@@ -21,3 +21,5 @@ _Verified traps discovered from failed runs._
 - **Generic Shopify horizontal utilities (2026-12-27, P007)**: bulk edit (Matrixify 4.9), invoice printers (4.8-4.9, 20+ apps), B2B wholesale (4.6-5.0), and supplier CSV sync (4.5-5.0) are saturated. On Shopify, only pursue narrow regional/compliance/API-change wedges.
 
 - **Woo order/product export, feed, sequential-number plugins (2026-12-27, P008)**: Visser 6k installs/82%, WebToffee 10k, plus larger incumbents; 1-star reviews are mostly 2023-2025 free-vs-Pro grumbling (1 in last 12 months); no payer quote or price hike. wordpress.org cold start + annual pricing needs ~73 licences for ₹25k/mo. Rescan with specific terms found same dead end (all other <85% Woo plugins are official free ones). Only pursue regional/compliance/format wedges with dated payer quotes.
+
+- **Generic horizontal WooCommerce/WordPress plugins (2026-12-27, P008)**: low-rated horizontal plugins have stale 2022-2023 reviews, and annual pricing ($39-$49/yr) needs ~73 new sales/mo for Rs25k/mo. Require recurring monthly/usage billing ($15-$49/mo) or a mandatory 2026 regional/compliance wedge.

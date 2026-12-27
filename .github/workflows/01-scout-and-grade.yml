@@ -28,7 +28,7 @@ jobs:
           git config user.name "autonomous-founder[bot]"
           git config user.email "autonomous-founder[bot]@users.noreply.github.com"
 
-      - name: Run Narrow Commercial Utility Scout + Skeptic Grader
+      - name: Run 2026 Blue-Ocean Scout + Red-Team Advisor
         uses: anthropics/claude-code-action@v1
         env:
           CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
@@ -47,28 +47,27 @@ jobs:
           prompt: |
             Read CLAUDE.md and all files in memory/ (strictly obey memory/ANTI_PATTERNS.md and never repeat ideas in memory/PIPELINE.md).
 
-            STRICT SCOPE RULE (prevents P007-style bloat):
-            - ONLY propose NARROW, SINGLE-JOB utilities buildable in <48 hours (e.g., invoice/packing-slip PDF generator, CSV/XML feed transformer, order/metafield bulk exporter, webhook validator/router, scheduled alert monitor, niche MCP/API bridge, or single-purpose WooCommerce/Shopify/Chrome/GitHub utility).
-            - STRICTLY BANNED: multi-channel bidirectional inventory sync (Amazon/eBay/Walmart SP-API), full CRMs/ERPs, login/cookie scrapers, or anything requiring restricted third-party partner review before launch.
+            BAN ON MATURE HORIZONTAL RED OCEANS:
+            Do NOT search generic 10-year-old categories ("order export", "PDF invoice", "HTTP client", "inventory sync", "generic scraper") where 100k+ install 4.8-star incumbents dominate.
 
-            1. Mine ONE commercial channel not yet used in the last run (prioritize Channel 1 WooCommerce JSON API first since it has not been scanned yet):
-               - Channel 1 (WooCommerce Commercial Plugins — Live JSON API via curl): Query `https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[search]=woocommerce+<term>&request[per_page]=30` across 3–4 narrow utility terms (`pdf+invoice`, `order+export`, `product+feed`, `packing+slip`, `bulk+edit`, `webhook`, `sequential+order`, `shipping+label`). Filter for plugins with `active_installs >= 5000` and `rating < 85` OR recent 1-3 star complaints about paywalled basics/bloat/bugs. Verify reviews via `WebFetch` or `firecrawl_scrape` on `https://wordpress.org/support/plugin/<slug>/reviews/?filter=1` (and `?filter=2`).
-               - Channel 2 (Narrow Shopify Utilities — WebSearch + scrape): Look ONLY for single-job merchant utilities (PDF invoices, CSV order/metafield export, low-stock alerts, alt-text/SEO bulk fixers, bundle/redirect checks) with paid incumbents ($9–$49/mo) receiving 1-3 star complaints about price hikes or bloated tiers.
-               - Channel 3 (Commercial Chrome Extensions / Seller & Ops Utilities): Single-job workflow extensions for sellers, marketers, or ops teams paying $9–$29/mo to bloated/broken incumbents (paired with a thin Cloudflare Worker backend for server-side billing/processing).
-               - Channel 4 (B2B Micro-API / MCP / GitHub Action / Apify PPE): Narrow deterministic B2B utilities (e.g., structured document/feed conversion, compliance/uptime/webhook checks, or non-Cloudflare commercial data tools) with clear buyer demand.
+            1. Pick ONE fresh 2025–2026 Blue-Ocean Wedge to research deeply (rotate across runs using memory/EPISODES.jsonl):
+               - Wedge 1 (2025–2026 Mandatory Compliance & Format Deadlines): Use `WebSearch` and `WebFetch` to find newly mandatory B2B formats/rules businesses MUST comply with in 2026 (e.g., Belgium/EU Peppol e-invoicing, Germany XRechnung/ZUGFeRD XML validation/conversion APIs, EU Accessibility Act / WCAG PDF & site compliance checks, EUDR/DPP compliance formatters, GST/VAT e-invoice validators) where SMBs/devs need a clean, cheap headless API, validator, or plugin instead of $500/mo enterprise suites.
+               - Wedge 2 (Paid-SaaS Enterprise-Tier Unbundling): Search G2/Capterra/forums via `WebSearch` for complaints like `"just for SSO"`, `"upgrade to enterprise just to"`, `"only need webhook"`, `"API access locked behind"` on mid-market SaaS tools (Shopify/Stripe/HubSpot/Calendly/Jira/Linear/Airtable/Notion) where a single narrow, compliant webhook/export/audit utility can be sold standalone for $15–$39/mo.
+               - Wedge 3 (2026 AI Agent / MCP / n8n Production Infrastructure): Search MCP registries (Smithery, Glama, GitHub MCP repos) and n8n community nodes for high-value PAID B2B SaaS platforms (accounting, payroll, logistics, helpdesk, property/clinic/booking software) that still lack a reliable hosted MCP server, deterministic guardrail/validator API, or webhook adapter — NOT generic toy wrappers.
+               - Wedge 4 (Regional / Vertical Store Micro-Gaps): Search Shopify/WooCommerce/Chrome specifically for a narrow country-specific or vertical-specific requirement (e.g., regional tax/e-invoicing XML, specific local shipping/ERP format, or AI-commerce feed spec) where horizontal 4.9-star global apps fail.
 
-            2. Internal Shortlist (3 -> 1): Compare 3 narrow single-job candidates from your scan and pick the SINGLE cleanest, lowest-support, fastest-to-revenue winner.
-               Assign vehicle: `VEHICLE: wordpress-plugin | shopify-app | chrome-extension | cloudflare-micro-saas | mcp-api | github-action | apify-actor`.
+            2. Shortlist 3 narrow 48-hour ₹0 MVP candidates from your scan, discard any with a 4.5+ star free substitute or restricted API gatekeeper, and pick the #1 strongest wedge.
+               Assign vehicle: `VEHICLE: mcp-api | cloudflare-micro-saas | github-action | shopify-app | wordpress-plugin | chrome-extension | apify-actor`.
 
-            3. ALWAYS invoke `skeptic-grader` synchronously with ONLY raw dated URLs/quotes/install-counts/incumbent pricing, your narrow ₹0 MVP spec, chosen vehicle, pricing math, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
+            3. ALWAYS invoke `skeptic-grader` synchronously with ONLY raw dated URLs/quotes/incumbent pricing, your narrow 48h spec, chosen vehicle, pricing math, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
 
-            4. Update memory/EPISODES.jsonl, memory/PIPELINE.md (include real score + Vehicle), and memory/ANTI_PATTERNS.md (if killed).
+            4. Update memory/EPISODES.jsonl, memory/PIPELINE.md (with score + Vehicle), and memory/ANTI_PATTERNS.md (if HARD-KILL).
 
             5. Route strictly by skeptic-grader score:
-               - Below 65: Log kill post-mortem in memory/EPISODES.jsonl.
-               - 65 to 89: Open a GitHub Issue labeled `fast-track-ship` starting with `VEHICLE: <chosen-vehicle>`, including raw evidence links, exact ₹0 MVP build scope, automated billing plan, and full skeptic scorecard.
+               - Below 55 (HARD-KILL): Log kill post-mortem in memory/EPISODES.jsonl.
+               - 55 to 89: Open a GitHub Issue labeled `fast-track-ship` starting with `VEHICLE: <chosen-vehicle>`, including raw evidence links, exact 48h ₹0 MVP scope, automated billing plan, AND the full Red-Team risks + narrowed wedge so the Human Investor can choose `approved-ship` or `killed`.
                - 90 to 100: Open a GitHub Issue labeled `score-90-ready` with full spec + capital scale plan.
-               - For any issue >= 65, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary + Issue URL to Telegram via curl.
+               - For any issue >= 55, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary (Title, Score, Vehicle, Issue URL) to Telegram via curl.
 
       - name: Guarantee memory sync to main
         if: always()
@@ -77,6 +76,6 @@ jobs:
             git config user.name "autonomous-founder[bot]"
             git config user.email "autonomous-founder[bot]@users.noreply.github.com"
             git add memory/
-            git commit -m "chore(memory): record narrow utility scout run and learning updates"
+            git commit -m "chore(memory): record blue-ocean scout run and learning updates"
             git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:main
           fi
