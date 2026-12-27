@@ -46,7 +46,7 @@ jobs:
           claude_args: >-
             --permission-mode dontAsk
             --max-turns 45
-            --allowedTools "Read,Write,Edit,WebFetch,Bash(npm:*),Bash(npx:*),Bash(node:*),Bash(apify:*),Bash(git:*),Bash(gh:*),Bash(curl:*)"
+            --allowedTools "Read,Write,Edit,WebFetch,Bash"
           prompt: |
             Investor approved Issue #${{ github.event.issue.number }} for immediate revenue shipping.
             1. Read Issue #${{ github.event.issue.number }}, CLAUDE.md, and memory/.

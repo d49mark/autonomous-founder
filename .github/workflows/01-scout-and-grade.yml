@@ -43,17 +43,30 @@ jobs:
             --mcp-config .mcp.json
             --permission-mode dontAsk
             --max-turns 35
-            --allowedTools "Read,Write,Edit,Task,WebSearch,WebFetch,Bash(git:*),Bash(gh:*),Bash(curl:*),mcp__apify__*,mcp__firecrawl__*"
+            --allowedTools "Read,Write,Edit,Task,WebSearch,WebFetch,Bash,mcp__apify__*,mcp__firecrawl__*"
           prompt: |
             Read CLAUDE.md and all files in memory/.
-            1. Search for high-intent, immediately monetizable Track A (Apify Store Pay-Per-Event Actor + MCP tool) opportunities:
-               - Look for B2B data/enrichment/monitoring requests on Reddit, Hacker News, GitHub Issues, and Apify Store categories where existing Actors have poor reliability, high prices, or missing fields.
-               - Strictly avoid login-walled personal data or niches already listed in memory/ANTI_PATTERNS.md or memory/PIPELINE.md.
-            2. Pick the #1 fastest-to-revenue candidate and design a concrete Pay-Per-Event (PPE) spec (exact target, input/output schema, event pricing, and target Apify Store search keywords).
-            3. Invoke the `skeptic-grader` subagent in an isolated context with ONLY raw scraped URLs/quotes, your spec, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
-            4. Append the JSON record to memory/EPISODES.jsonl and update memory/PIPELINE.md. Commit and push to main.
+            1. Start with DATED, HIGH-INTENT BUYER DEMAND (not generic searches):
+               - Query Hacker News Algolia API via curl (`https://hn.algolia.com/api/v1/search_by_date?query=scraper+OR+apify+OR+%22is+there+an+API%22&tags=(story,comment)&hitsPerPage=15`).
+               - Search specific subreddits (`site:reddit.com/r/webscraping`, `site:reddit.com/r/n8n`, `site:reddit.com/r/automation`, `site:reddit.com/r/apify`, `site:reddit.com/r/SaaS`) and GitHub Issues for recent requests ("how do I scrape", "looking for an API", "broken scraper", "MCP server for").
+               - Cross-check promising pain points on Apify Store (`mcp__apify__search-actors`) to find niches with real demand where existing Actors are missing, outdated, slow, or poorly rated — and avoid targets protected by heavy Cloudflare/DataDome anti-bot walls that crush margins.
+               - Never repeat niches killed in memory/ANTI_PATTERNS.md or memory/PIPELINE.md.
+            2. Pick the #1 fastest-to-revenue Track A (Apify PPE Actor + MCP) candidate and write a crisp spec (target, public/stable data source, input/output JSON schema, PPE event pricing, Store keywords).
+            3. Invoke `skeptic-grader` synchronously with ONLY raw dated URLs/quotes, your spec, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
+            4. Update memory/EPISODES.jsonl, memory/PIPELINE.md, and memory/ANTI_PATTERNS.md (if killed).
             5. Route by score:
-               - Below 75: Log kill reason in memory/EPISODES.jsonl and stop.
+               - Below 75: Log kill post-mortem and what to search differently next cycle.
                - 75 to 89: Open a GitHub Issue labeled `fast-track-ship` with the full Actor spec, PPE pricing math, and skeptic scorecard.
                - 90 to 100: Open a GitHub Issue labeled `score-90-ready` with the full spec + capital scale plan.
-               - For any issue >= 75, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary + Issue URL to Telegram via curl so the Investor can tap `approved-ship` from their phone.
+               - For any issue >= 75, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary + Issue URL to Telegram via curl.
+
+      - name: Guarantee memory sync to main
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain memory/)" ]; then
+            git config user.name "autonomous-founder[bot]"
+            git config user.email "autonomous-founder[bot]@users.noreply.github.com"
+            git add memory/
+            git commit -m "chore(memory): record scout run and learning updates"
+            git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:main
+          fi

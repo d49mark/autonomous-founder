@@ -46,7 +46,7 @@ jobs:
             --mcp-config .mcp.json
             --permission-mode dontAsk
             --max-turns 35
-            --allowedTools "Read,Write,Edit,Task,WebSearch,WebFetch,Bash(git:*),Bash(gh:*),Bash(curl:*),Bash(apify:*),Bash(npm:*),mcp__apify__*"
+            --allowedTools "Read,Write,Edit,Task,WebSearch,WebFetch,Bash,mcp__apify__*"
           prompt: |
             Run the twice-weekly Revenue Optimization & Dreaming pass:
             1. Telemetry Pull: If APIFY_TOKEN is set, query `https://api.apify.com/v2/acts?my=true&token=$APIFY_TOKEN` and inspect each published Actor's total runs, recent runs, user count, and last run status/errors.
@@ -58,3 +58,14 @@ jobs:
             4. Self-Learning Consolidation: Review all memory/EPISODES.jsonl entries. Promote proven revenue tactics into memory/PLAYBOOK.md and log dead niches/broken sites into memory/ANTI_PATTERNS.md.
             5. Update memory/LEDGER.md with current active products, total runs, estimated/actual monthly net profit vs. ₹80,000 target, and commit to main.
             6. Send a concise Revenue & Action Digest to Telegram if configured.
+
+      - name: Guarantee memory sync to main
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain memory/)" ]; then
+            git config user.name "autonomous-founder[bot]"
+            git config user.email "autonomous-founder[bot]@users.noreply.github.com"
+            git add memory/
+            git commit -m "chore(memory): weekly revenue audit and dreaming updates"
+            git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:main
+          fi
