@@ -1,4 +1,4 @@
-﻿name: 01 - 24/7 Scout & Skeptic Grader
+﻿name: 01 - 24/7 Revenue Scout & Auditor
 
 on:
   schedule:
@@ -28,7 +28,7 @@ jobs:
           git config user.name "autonomous-founder[bot]"
           git config user.email "autonomous-founder[bot]@users.noreply.github.com"
 
-      - name: Run Autonomous Scout + Skeptic Grader
+      - name: Run Revenue Scout + Skeptic Grader
         uses: anthropics/claude-code-action@v1
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
@@ -45,11 +45,14 @@ jobs:
             --allowedTools "Read,Write,Edit,Task,WebSearch,WebFetch,Bash(git:*),Bash(gh:*),Bash(curl:*),mcp__apify__*,mcp__firecrawl__*"
           prompt: |
             Read CLAUDE.md and all files in memory/.
-            1. Search/scrape fresh developer and SMB pain points across Reddit, Hacker News, GitHub Issues, and G2/Capterra reviews using Apify/Firecrawl MCP tools (or WebSearch/WebFetch if MCP tokens are unset). Ignore any niche matching memory/ANTI_PATTERNS.md.
-            2. Pick the single strongest headless micro-SaaS / MCP / API candidate not already in memory/PIPELINE.md.
-            3. Invoke the `skeptic-grader` subagent in an isolated context with ONLY raw scraped quotes/URLs, your proposed spec, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
-            4. Append a single JSON line to memory/EPISODES.jsonl and update memory/PIPELINE.md. Commit and push memory updates to main.
+            1. Search for high-intent, immediately monetizable Track A (Apify Store Pay-Per-Event Actor + MCP tool) opportunities:
+               - Look for B2B data/enrichment/monitoring requests on Reddit, Hacker News, GitHub Issues, and Apify Store categories where existing Actors have poor reliability, high prices, or missing fields.
+               - Strictly avoid login-walled personal data or niches already listed in memory/ANTI_PATTERNS.md or memory/PIPELINE.md.
+            2. Pick the #1 fastest-to-revenue candidate and design a concrete Pay-Per-Event (PPE) spec (exact target, input/output schema, event pricing, and target Apify Store search keywords).
+            3. Invoke the `skeptic-grader` subagent in an isolated context with ONLY raw scraped URLs/quotes, your spec, memory/PLAYBOOK.md, and memory/ANTI_PATTERNS.md.
+            4. Append the JSON record to memory/EPISODES.jsonl and update memory/PIPELINE.md. Commit and push to main.
             5. Route by score:
-               - Below 70: Log the kill reason in memory/EPISODES.jsonl and stop.
-               - 70 to 89: Open a GitHub Issue with label `score-70-89-smoke` detailing the exact 48h ₹0 smoke test required by skeptic-grader.
-               - 90 to 100: Open a GitHub Issue with label `score-90-ready` containing the full Gate 1 Capital & Build Memo. If TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are non-empty, send a short summary message via Telegram Bot API using curl.
+               - Below 75: Log kill reason in memory/EPISODES.jsonl and stop.
+               - 75 to 89: Open a GitHub Issue labeled `fast-track-ship` with the full Actor spec, PPE pricing math, and skeptic scorecard.
+               - 90 to 100: Open a GitHub Issue labeled `score-90-ready` with the full spec + capital scale plan.
+               - For any issue >= 75, if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a 4-line summary + Issue URL to Telegram via curl so the Investor can tap `approved-ship` from their phone.

@@ -1,8 +1,8 @@
-﻿name: 03 - Weekly Self-Learning & Dreaming Pass
+﻿name: 03 - Revenue Telemetry, Auto-Fix & Self-Learning Loop
 
 on:
   schedule:
-    - cron: '0 4 * * 0'
+    - cron: '0 4 * * 0,3'   # Wednesday & Sunday at 09:30 IST
   workflow_dispatch:
 
 permissions:
@@ -12,23 +12,30 @@ permissions:
   id-token: write
 
 jobs:
-  dream-and-optimize:
+  revenue-and-learning:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Apify CLI
+        if: ${{ secrets.APIFY_TOKEN != '' }}
+        uses: apify/setup-apify-cli-action@main
+        with:
+          token: ${{ secrets.APIFY_TOKEN }}
 
       - name: Configure Git identity
         run: |
           git config user.name "autonomous-founder[bot]"
           git config user.email "autonomous-founder[bot]@users.noreply.github.com"
 
-      - name: Consolidate Real-World Feedback & Re-Grade Smoke Tests
+      - name: Audit Real Revenue, Fix Broken Actors & Consolidate Memory
         uses: anthropics/claude-code-action@v1
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         with:
@@ -37,14 +44,16 @@ jobs:
           claude_args: >-
             --mcp-config .mcp.json
             --permission-mode dontAsk
-            --max-turns 30
-            --allowedTools "Read,Write,Edit,Task,WebSearch,WebFetch,Bash(git:*),Bash(gh:*),Bash(curl:*),Bash(npx:*),mcp__apify__*"
+            --max-turns 35
+            --allowedTools "Read,Write,Edit,Task,WebSearch,WebFetch,Bash(git:*),Bash(gh:*),Bash(curl:*),Bash(apify:*),Bash(npm:*),mcp__apify__*"
           prompt: |
-            Perform the weekly Dreaming & Post-Mortem cycle:
-            1. Inspect telemetry from every active smoke test (7+ days old) and live production service.
-            2. Re-run `skeptic-grader` on any smoke test with real conversion data:
-               - If upgraded to 90+: Add label `score-90-ready` to its issue.
-               - If stalled below 70 after 14 days: Add label `killed` and write a root-cause post-mortem into memory/EPISODES.jsonl.
-            3. Read all entries in memory/EPISODES.jsonl. Prune disproven assumptions, promote empirically validated tactics into memory/PLAYBOOK.md, and add newly discovered traps to memory/ANTI_PATTERNS.md.
-            4. Update memory/LEDGER.md and open an optimization PR for any live product whose weekly profit is flat.
-            5. Commit and push memory updates to main. If TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, send a concise Sunday Executive Digest via curl.
+            Run the twice-weekly Revenue Optimization & Dreaming pass:
+            1. Telemetry Pull: If APIFY_TOKEN is set, query `https://api.apify.com/v2/acts?my=true&token=$APIFY_TOKEN` and inspect each published Actor's total runs, recent runs, user count, and last run status/errors.
+            2. Auto-Heal Revenue Leaks: If any live Actor has failed runs in the last 72h, inspect the error, fix the code in `products/`, run tests, open a high-priority fix PR (or push a beta build), and alert Telegram.
+            3. Traffic vs. Conversion Diagnosis for every live Actor (>7 days old):
+               - Fewer than 30 runs/week: Distribution/SEO issue. Rewrite the Actor's README, title, and Store keywords targeting higher-intent search terms and open an optimization PR.
+               - >50 runs/week with high free usage / low paid conversion: Adjust PPE event granularity or free-tier cap recommendation and log in memory/PIPELINE.md.
+               - Growing paid runs: Identify 1 adjacent high-margin Actor in the exact same buyer niche and queue it for Workflow 1.
+            4. Self-Learning Consolidation: Review all memory/EPISODES.jsonl entries. Promote proven revenue tactics into memory/PLAYBOOK.md and log dead niches/broken sites into memory/ANTI_PATTERNS.md.
+            5. Update memory/LEDGER.md with current active products, total runs, estimated/actual monthly net profit vs. ₹80,000 target, and commit to main.
+            6. Send a concise Revenue & Action Digest to Telegram if configured.

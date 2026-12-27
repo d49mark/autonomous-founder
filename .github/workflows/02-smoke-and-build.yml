@@ -1,4 +1,4 @@
-﻿name: 02 - Smoke Test & Approved Production Builder
+﻿name: 02 - Build, Test & Deploy Revenue Product
 
 on:
   issues:
@@ -12,42 +12,8 @@ permissions:
   actions: read
 
 jobs:
-  run-smoke-test:
-    if: github.event.label.name == 'score-70-89-smoke'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Configure Git identity
-        run: |
-          git config user.name "autonomous-founder[bot]"
-          git config user.email "autonomous-founder[bot]@users.noreply.github.com"
-
-      - name: Build & Deploy ₹0 Smoke Test
-        uses: anthropics/claude-code-action@v1
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          show_full_output: true
-          claude_args: >-
-            --permission-mode dontAsk
-            --max-turns 30
-            --allowedTools "Read,Write,Edit,Bash(npm:*),Bash(npx:*),Bash(git:*),Bash(gh:*)"
-          prompt: |
-            Read Issue #${{ github.event.issue.number }} and memory/.
-            Build the minimal ₹0 smoke test inside products/smoke-${{ github.event.issue.number }}/.
-            Include click/install/waitlist telemetry logging (using Cloudflare Workers KV or D1 free tier).
-            If CLOUDFLARE_API_TOKEN is set, deploy via `npx wrangler deploy` and verify HTTP 200; otherwise open a PR with the ready-to-deploy smoke test and comment on the issue.
-            Update memory/PIPELINE.md and memory/EPISODES.jsonl and commit to main.
-
-  build-approved-product:
-    if: github.event.label.name == 'approved-build'
+  ship-apify-actor:
+    if: github.event.label.name == 'approved-ship' || github.event.label.name == 'approved-build'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -56,24 +22,44 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Setup Apify CLI
+        if: ${{ secrets.APIFY_TOKEN != '' }}
+        uses: apify/setup-apify-cli-action@main
+        with:
+          token: ${{ secrets.APIFY_TOKEN }}
+
       - name: Configure Git identity
         run: |
           git config user.name "autonomous-founder[bot]"
           git config user.email "autonomous-founder[bot]@users.noreply.github.com"
 
-      - name: Build Full Headless Service & Open PR
+      - name: Build, Test & Push Monetized Actor
         uses: anthropics/claude-code-action@v1
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true
           claude_args: >-
             --permission-mode dontAsk
             --max-turns 45
-            --allowedTools "Read,Write,Edit,Bash(npm:*),Bash(npx:*),Bash(git:*),Bash(gh:*)"
+            --allowedTools "Read,Write,Edit,WebFetch,Bash(npm:*),Bash(npx:*),Bash(node:*),Bash(apify:*),Bash(git:*),Bash(gh:*),Bash(curl:*)"
           prompt: |
-            Human Co-Founder approved Issue #${{ github.event.issue.number }}.
-            1. Create a feature branch `build/issue-${{ github.event.issue.number }}`.
-            2. Build the production headless service (API/MCP/webhook) in products/, including auth, rate limits, upstream spend caps, billing webhook handlers, OpenAPI/MCP manifest, and automated tests.
-            3. Run all tests and fix every failure.
-            4. Perform a security audit checking auth bypass, webhook signature verification, SSRF, and cross-tenant data isolation.
-            5. Commit to the branch and open a Pull Request with test results, security checklist, and any 5-minute investor setup steps.
+            Investor approved Issue #${{ github.event.issue.number }} for immediate revenue shipping.
+            1. Read Issue #${{ github.event.issue.number }}, CLAUDE.md, and memory/.
+            2. Create folder `products/actor-${{ github.event.issue.number }}/` on branch `ship/issue-${{ github.event.issue.number }}`.
+            3. Build a production-grade Apify Actor (Node.js/TypeScript with Crawlee/Apify SDK v3):
+               - Complete `.actor/actor.json`, `.actor/input_schema.json`, `.actor/pay_per_event.json` (or `Actor.charge()` calls matching the PPE pricing in the issue), and `Dockerfile`.
+               - Defensive input validation, retries, rate-limit handling, and zero hardcoded secrets.
+               - High-converting SEO `README.md` with clear title, problem solved, input/output JSON examples, transparent cost-per-1000-items table, and MCP usage instructions.
+               - Automated test suite verifying parser logic, empty/invalid input handling, and charge event emission.
+            4. Run `npm install && npm test` and fix all failures.
+            5. If APIFY_TOKEN is set: run `apify push` inside `products/actor-${{ github.event.issue.number }}/` to build and deploy the Actor straight to Apify Console, then run a real smoke-test call via `apify call` and verify non-empty clean output.
+            6. Update memory/PIPELINE.md with the Actor name/ID and status `PUSHED-AWAITING-STORE-PUBLISH`.
+            7. Open a Pull Request and comment on Issue #${{ github.event.issue.number }} with:
+               - Direct link to the Actor in Apify Console
+               - Exact PPE event names & recommended USD prices to set under Monetization
+               - 30-second checklist for the Investor to toggle "Public" + enable Pay-Per-Event pricing.
+            8. If TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set, ping Telegram that the Actor is live in Console and ready for the 30-second Publish click.
