@@ -31,6 +31,7 @@ jobs:
       - name: Run Revenue Scout + Skeptic Grader
         uses: anthropics/claude-code-action@v1
         env:
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -41,7 +42,7 @@ jobs:
           claude_args: >-
             --mcp-config .mcp.json
             --permission-mode dontAsk
-            --max-turns 25
+            --max-turns 35
             --allowedTools "Read,Write,Edit,Task,WebSearch,WebFetch,Bash(git:*),Bash(gh:*),Bash(curl:*),mcp__apify__*,mcp__firecrawl__*"
           prompt: |
             Read CLAUDE.md and all files in memory/.
