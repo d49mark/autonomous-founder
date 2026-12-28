@@ -15,3 +15,4 @@
 | P011 | ACP Feed Guard: ChatGPT/ACP feed validator+converter for non-Shopify stores, $19/mo (VEHICLE: cloudflare-micro-saas), Wedge 4 | 41 | KILLED 2026-12-27 (closed #3: no buyer quote, weak monetization) | n/a |
 | P012 | HookStep: HubSpot workflow webhook action w/o Ops Hub Pro, $15-29/mo (VEHICLE: cloudflare-micro-saas), Wedge 2 | 52 | FAST-TRACK issue opened for investor (grader recommends kill unless template-only wedge pre-pays) | n/a |
 | P013 | Migration Proof: QBO->Xero cutover variance reports for bookkeepers, $19/check or $49/mo (VEHICLE: cloudflare-micro-saas), Source A | 51 | FAST-TRACK issue #5 opened (fake-door test only; kill if no buy clicks) | n/a |
+| P014 | Zapier Forms Exit Kit: export ZIP -> Jotform/Typeform converter, $29 one-time (VEHICLE: cloudflare-micro-saas), Source A/B | 40 | KILLED 2026-12-28 (Hard-Kill FAIL: one-time, seasonal, 3+ rivals, no payer quote) | n/a |
