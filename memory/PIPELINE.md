@@ -18,3 +18,4 @@
 | P014 | Zapier Forms Exit Kit: export ZIP -> Jotform/Typeform converter, $29 one-time (VEHICLE: cloudflare-micro-saas), Source A/B | 40 | KILLED 2026-12-28 (Hard-Kill FAIL: one-time, seasonal, 3+ rivals, no payer quote) | n/a |
 | P015 | (none) 2026-12-28 Source A/B run 2: Shopify app hikes, Helium 10, G2/Capterra tier-lock, Atlassian apps - Vehicle: n/a | n/a | NOT GRADED - failed Money-Engine pre-check | n/a |
 | P016 | (none) 2026-12-29 Source A/B/C run 3: A2X/ecom bookkeeping connectors, Atlassian Connect end-of-support, agency manual tasks - Vehicle: n/a | n/a | NOT GRADED - failed Money-Engine pre-check | n/a |
+| P017 | Harvest Bill Cutter: Harvest usage-bill optimizer/forecast, $19/mo (VEHICLE: cloudflare-micro-saas), Source A | 36 | KILLED 2026-12-30 (Hard-Kill FAIL: native simulator, 8+ rivals, leaving buyers) | n/a |
