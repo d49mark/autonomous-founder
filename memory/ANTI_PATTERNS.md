@@ -31,3 +31,9 @@ _Verified traps discovered from failed runs._
 - **AI-commerce feed validators (ACP/UCP, Wedge 4, 2026-12-27, score 41)**: spec is public, OpenAI onboarding likely validates on upload, WebToffee Woo plugin already exports ACP, AEOsome gives a free audit, Shopify auto-enrolled via Agentic Plan; validation is one-time so churn is 1-3 months; no payer quote. EAA accessibility tools also saturated (overlays, free scanners, $2.5k audits). Revisit only with a dated merchant/agency quote asking to pay for ACP monitoring.
 
 - **Wedge 2 tier-unbundling probe (2026-12-27, P012, score 52)**: HubSpot webhook action (Ops Hub Pro ~EUR800/mo) already has 4+ marketplace workarounds (0CodeTools, FlowLink, webhook-app, 1clicktools) with free tiers. Calendly webhooks became free for all plans Nov 2026; PandaDoc webhooks on Business plan (not locked). Generic "webhook action" apps = fifth entrant; only template-specific, pre-paid variants worth testing.
+
+- **Deadline scanners (2027-01-01, P013, score 47)**: Shopify ScriptTag cutoff already has free CLIs/GitHub tools, Apify scanners at $2.80-7 per 1k stores, paid monitors (Revenue Shield, Bloodhound). A public deadline draws builders months ahead; don't enter late.
+- **Stripe alert/leak tools (2027-01-01, P014, score 38)**: 10+ tools from $19/mo plus native Stripe alerts; key-custody trust barrier; no channel.
+- **Connect-to-Forge replacements (2027-01-01, P015, score 34)**: API sweep found 2 of 433 paid 500+ install apps flagged Connect (hybrids not detected); CQL Search and Swagger UI both have Forge rivals.
+- **Delisted Shopify app clones (2027-01-01, P016, score 27)**: heyapps.dev shows 5,782 delisted vs 2,611 recovered; installs keep working to 2027-04-01; candidate niches crowded.
+- **Process (2027-01-01)**: firecrawl returned 401 on every call; fall back to WebSearch and public APIs (marketplace.atlassian.com/rest/2, heyapps.dev).

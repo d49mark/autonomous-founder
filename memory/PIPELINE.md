@@ -14,3 +14,7 @@
 | P010 | Guarded Hostaway MCP: write-guardrails (price cap/approval/audit) hosted on CF Workers, $19/mo (Vehicle: mcp-api), Wedge 3 | 47 | KILLED 2026-12-27 (closed #2: no demand quote, PII/door-code liability) | n/a |
 | P011 | ACP Feed Guard: ChatGPT/ACP feed validator+converter for non-Shopify stores, $19/mo (VEHICLE: cloudflare-micro-saas), Wedge 4 | 41 | KILLED 2026-12-27 (closed #3: no buyer quote, weak monetization) | n/a |
 | P012 | HookStep: HubSpot workflow webhook action w/o Ops Hub Pro, $15-29/mo (VEHICLE: cloudflare-micro-saas), Wedge 2 | 52 | FAST-TRACK issue opened for investor (grader recommends kill unless template-only wedge pre-pays) | n/a |
+| P013 | Shopify agency script-tag/dead-app auditor (cloudflare-micro-saas) | 47 | KILLED 2027-01-01 (optional $99 one-off test awaits investor) | n/a |
+| P014 | Stripe silent revenue-leak watchdog (cloudflare-micro-saas) | 38 | KILLED 2027-01-01 | n/a |
+| P015 | Forge replacement for Connect app, CQL Search (atlassian-forge) | 34 | KILLED 2027-01-01 | n/a |
+| P016 | Delisted Shopify app drop-in (shopify-app) | 27 | KILLED 2027-01-01 | n/a |
