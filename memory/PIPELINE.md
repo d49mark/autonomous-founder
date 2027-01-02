@@ -27,3 +27,4 @@
 | P023 | Airtable automated backup, $29/mo, Track 1 | 46 | KILLED 2027-01-01 | n/a |
 | P024 | Zendesk config change alerts for non-Enterprise, $39/mo, Track 1 | 45 | KILLED 2027-01-01 | n/a |
 | P025 | Foreign-LLC fee directory + registered-agent affiliate, Track 2 | 32 | KILLED 2027-01-01 | n/a |
+| P026 | Sync Watchdog: cross-channel stock/price mismatch auditor, $29-59/mo (shopify-app/cloudflare CSV MVP), Source C | 47 | KILLED 2027-01-02 | n/a |
